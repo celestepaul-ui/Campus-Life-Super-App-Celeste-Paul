@@ -10,16 +10,18 @@ fetch(url)
             const singleImage = data.hits[0];
             document.getElementById("dining-image").src = singleImage.webformatURL;
         } else {
-            console.log("No images found.");
+            console.log("No images found in dining hall image search.");
         }
     })
-    .catch(error => console.error("Error fetching data:", error));
+    .catch(error => console.error("Error fetching dining hall image data:", error));
 
 fetch(url);
 
+// Dining Menu
 const menuButton = document.getElementById("menu-button");
 const diningMenu = document.querySelector(".dining-menu");
 
+// Menu to show/hide
 const menuHTML = `
   <div class="table-responsive pt-3">
     <table class="table table-striped table-bordered table-hover align-middle">
@@ -52,8 +54,6 @@ const menuHTML = `
 `;
 
 menuButton.addEventListener("click", function (event) {
-    // menuButton.classList.toggle("selected");
-
     // Populate the table if it hasn't been added yet
     if (diningMenu.innerHTML.trim() === "") {
         diningMenu.innerHTML = menuHTML;
@@ -63,5 +63,6 @@ menuButton.addEventListener("click", function (event) {
     diningMenu.classList.toggle("d-none");
 });
 
+// Date formatter at bottom of page
 const options = { year: 'numeric', month: 'long', day: 'numeric' };
 document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', options);
