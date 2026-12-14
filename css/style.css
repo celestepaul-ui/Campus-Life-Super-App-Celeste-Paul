@@ -3,3 +3,31 @@
     color: white;
     border-color: #007bff;
 }
+
+@media (max-width: 600px) {
+  main {
+    font-size: 12px;
+  }
+}
+
+/* add belmont-blue, a official school color from the university UI color website:
+   https://www.belmont.edu/umac/brand/visual/colors.html */
+header {
+  background: #001D54;
+}
+
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto
+}
+
+main img[src*="BelmontAbbeyCollege"] {
+  max-width: 1200px;
+}
+
+/* keep the main image and weather api image the same size */
+#weather-image {
+  max-width: 1200px;
+}
